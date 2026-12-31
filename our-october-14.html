@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 أكتوبر — ذكرانا</title>
+  <style>
+    :root {
+      --bg: #110b14;
+      --card: rgba(28, 18, 33, 0.86);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #fff7fb;
+      --muted: #e2c7d6;
+      --accent: #ff7eb6;
+      --accent-2: #ffd1e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 9, 20, 0.72), rgba(16, 9, 20, 0.9));
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .lock-screen {
+      background-image: url("https://files.catbox.moe/kojzbl.gif");
+    }
+
+    .main-screen {
+      display: none;
+      background-image: url("https://files.catbox.moe/w3fsiw.gif");
+    }
+
+    .badge {
+      align-self: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 126, 182, 0.18);
+      border: 1px solid rgba(255, 126, 182, 0.4);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.35;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .code-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    input {
+      width: 190px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      text-align: center;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), #ff4d94);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .error {
+      min-height: 22px;
+      color: #ff9cb8;
+      font-size: 0.9rem;
+    }
+
+    .song-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .song-gif {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 6px;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-2);
+    }
+
+    .time-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .envelopes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 18px;
+      margin-top: 4px;
+    }
+
+    .envelope {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      color: var(--text);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .envelope.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 126, 182, 0.25);
+    }
+
+    .letter {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: right;
+    }
+
+    .letter h2 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--accent-2);
+    }
+
+    .confirm-btn {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .confirm-msg {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <section class="screen lock-screen" id="lockScreen">
+    <div class="content">
+      <div class="badge">14 / 10 / 2023</div>
+      <h1>صفحة ذكرانا الخاصة</h1>
+      <p>اكتبي رمز البداية لفتح الرسالة.</p>
+      <div class="code-row">
+        <input id="codeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••••" />
+        <button id="unlockBtn" type="button">فتح</button>
+      </div>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </section>
+
+  <section class="screen main-screen" id="mainScreen">
+    <div class="content">
+      <div class="badge">من 14 أكتوبر 2023</div>
+      <h1>إلى رينا</h1>
+
+      <div class="song-box">
+        <img class="song-gif" src="https://files.catbox.moe/ss3451.gif" alt="أغنية الذكرى" />
+        <div>أغنيتنا — لحظات ما تتكرر</div>
+      </div>
+
+      <div class="countdown" aria-label="العد التنازلي لإتمام 4 سنوات">
+        <div class="time-box"><strong id="days">0</strong><span>أيام</span></div>
+        <div class="time-box"><strong id="hours">0</strong><span>ساعات</span></div>
+        <div class="time-box"><strong id="minutes">0</strong><span>دقائق</span></div>
+        <div class="time-box"><strong id="seconds">0</strong><span>ثواني</span></div>
+      </div>
+
+      <div class="envelopes" id="envelopes"></div>
+
+      <div class="letter">
+        <h2 id="letterTitle">ظرف 1</h2>
+        <p id="letterBody"></p>
+      </div>
+
+      <button class="confirm-btn" id="confirmBtn" type="button">تأكيد قراءة الذكرى</button>
+      <div class="confirm-msg" id="confirmMsg"></div>
+    </div>
+  </section>
+
+  <script>
+    const PASSCODE = "14102023";
+    const TARGET_DATE = new Date("2027-10-14T00:00:00").getTime();
+
+    const letters = [
+      { title: "ظرف 1 — البداية", body: "من 14 أكتوبر 2023 وكل سنة تثبت إن وجودك يفرق في أيامي." },
+      { title: "ظرف 2 — التفاصيل", body: "أكثر شيء أحبه في حكايتنا هو الضحك العفوي والرسائل الصغيرة." },
+      { title: "ظرف 3 — المسافة", body: "مهما تغيرت الأماكن أو انشغلنا، تبقى الذكرى حاضرة." },
+      { title: "ظرف 4 — الامتنان", body: "شكراً على كل لحظة صبر وود ومشاركة بيننا." },
+      { title: "ظرف 5 — 2027", body: "مكملين العد التنازلي لإتمام أربع سنوات ولسه في أحلى جاي." }
+    ];
+
+    const lockScreen = document.getElementById("lockScreen");
+    const mainScreen = document.getElementById("mainScreen");
+    const codeInput = document.getElementById("codeInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    function unlock() {
+      if (codeInput.value.trim() === PASSCODE) {
+        lockScreen.style.display = "none";
+        mainScreen.style.display = "block";
+      } else {
+        errorMsg.textContent = "الرمز غير صحيح، جرّبي 14102023.";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    codeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    const envelopesEl = document.getElementById("envelopes");
+    const letterTitle = document.getElementById("letterTitle");
+    const letterBody = document.getElementById("letterBody");
+
+    function selectLetter(index) {
+      letterTitle.textContent = letters[index].title;
+      letterBody.textContent = letters[index].body;
+      [...envelopesEl.children].forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+    }
+
+    letters.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "envelope" + (index === 0 ? " active" : "");
+      btn.innerHTML = `<span>✉️</span><span>ظرف ${index + 1}</span>`;
+      btn.addEventListener("click", () => selectLetter(index));
+      envelopesEl.appendChild(btn);
+    });
+    selectLetter(0);
+
+    function updateCountdown() {
+      const diff = Math.max(0, TARGET_DATE - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      document.getElementById("confirmMsg").textContent = "تم التأكيد — ذكرى 14 أكتوبر محفوظة.";
+    });
+  </script>
+</body>
+</html>
